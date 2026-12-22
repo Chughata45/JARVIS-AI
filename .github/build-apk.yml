@@ -36,11 +36,16 @@ jobs:
           if [ -f "JARVIS-AI-Android/settings.gradle.kts" ]; then
             cd JARVIS-AI-Android
           fi
-          gradle assembleDebug
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: JARVIS-AI-APK
-          path: JARVIS-AI-Android/app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
           if-no-files-found: warn
